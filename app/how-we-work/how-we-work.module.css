@@ -1,0 +1,16 @@
+.principles { list-style: none; display: grid; border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+}
+.principle {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  grid-template-areas: "num title" ". body";
+  gap: 0.5rem 0.75rem;
+  padding: 1.6rem 0 1.75rem;
+  border-bottom: 1px solid var(--line);
+  align-content: start;
+}
+.num { grid-area: num; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); padding-top: 0.45rem; font-variant-numeric: tabular-nums; font-weight: 500; }
+.title { grid-area: title; font-size: var(--step-3); }
+.body { grid-area: body; color: var(--text); max-width: 34rem; }

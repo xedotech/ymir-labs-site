@@ -1,0 +1,53 @@
+.logLink { font-weight: 550; text-decoration: none; display: inline-flex; gap: 0.3rem; min-height: 44px; align-items: center; }
+.logLink:hover { text-decoration: underline; }
+
+.framing { background: var(--inv-bg); color: var(--inv-text); }
+.framingInner {
+  display: grid;
+  gap: 1rem 3rem;
+  padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+@media (min-width: 900px) {
+  .framingInner { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; }
+}
+.framingTitle { color: var(--inv-text); font-size: var(--step-4); }
+.framingInner p { color: var(--inv-muted); font-size: var(--step-1); line-height: 1.55; max-width: 40rem; }
+
+.method { margin: 0; display: grid; border-top: 1px solid var(--line); }
+@media (min-width: 760px) {
+  .method { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+}
+.method > div { display: grid; gap: 0.35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.method dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.method dd { margin: 0; color: var(--ink); font-size: var(--step-1); line-height: 1.45; }
+
+.noiseNote {
+  display: grid;
+  gap: 1rem 3rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--amber) 10%, var(--surface-paper));
+  border: 1px solid color-mix(in srgb, var(--chart-noise) 35%, var(--line));
+}
+@media (min-width: 900px) {
+  .noiseNote { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+}
+.noiseNote h3 { font-size: var(--step-3); }
+
+.provenance { list-style: none; display: grid; border-top: 1px solid var(--line); max-width: 44rem; }
+.provenance li {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: var(--step-1);
+}
+.provenance li::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; transform: translateY(-2px); }

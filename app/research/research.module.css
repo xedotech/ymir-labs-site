@@ -1,0 +1,66 @@
+.questions { list-style: none; border-top: 1px solid var(--line); }
+.question {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem 1rem;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.question > :last-child { grid-column: 2; justify-self: start; }
+.qNum { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); padding-top: 0.55rem; font-weight: 500; }
+.qText {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.18;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  max-width: 28ch;
+  text-wrap: balance;
+}
+
+.scores { display: grid; gap: 1.25rem; }
+@media (min-width: 800px) {
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.score h3 { font-size: var(--step-3); }
+.score p:not(.scoreKicker) { color: var(--text); flex: 1; }
+.scoreKicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.publishing { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+@media (min-width: 800px) {
+  .publishing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .publishing li + li { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+  .publishing li { padding-right: 1.5rem; }
+}
+.publishing li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 800px) { .publishing li { border-bottom: 0; } }
+.publishing h3 { margin-bottom: 0.6rem; }
+.publishing p { color: var(--text); font-size: 0.9688rem; }
+
+.example {
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-paper);
+  max-width: 48rem;
+}
+.exampleKicker { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
