@@ -1,0 +1,31 @@
+.callout {
+  position: relative;
+  padding: 1.25rem 1.4rem 1.3rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-paper);
+  max-width: 46rem;
+}
+.callout::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--amber) 0 33%, var(--orange) 33% 66%, var(--rust) 66%);
+}
+.strong { border-color: var(--line-strong); }
+.title {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.body { color: var(--text); }
+.body > * + * { margin-top: 0.75rem; }
+.strong .body { font-size: var(--step-1); line-height: 1.5; color: var(--ink); }

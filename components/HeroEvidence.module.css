@@ -1,0 +1,28 @@
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 1.5rem 1.35rem;
+  background: var(--surface-paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px color-mix(in srgb, var(--brown) 45%, transparent);
+  max-width: 30rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { animation: lift 900ms var(--ease) 250ms both; }
+}
+@keyframes lift { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.title { font-size: var(--step-2); line-height: 1.2; }
+
+.rows { list-style: none; display: grid; border-top: 1px solid var(--line); }
+.row { display: grid; gap: 0.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.rowHead { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.measure { font-weight: 550; color: var(--ink); font-size: 0.9375rem; line-height: 1.35; }
+.values { font-variant-numeric: tabular-nums; font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+.values strong { color: var(--ink); }
+.verdict { font-size: 0.8125rem; color: var(--muted); }
+.row[data-verdict="within-noise"] .verdict { color: var(--ink); font-weight: 600; }
+
+.foot { font-size: 0.875rem; color: var(--muted); }

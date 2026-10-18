@@ -1,0 +1,60 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.tile {
+  padding: 1.25rem 1.1rem 1.35rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-paper);
+  min-width: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.value {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.detail { margin: 0.35rem 0 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
+
+.stepFigure { margin: 0; }
+.stepCaption { color: var(--text); max-width: var(--measure); margin-bottom: 1.25rem; }
+.stepChart { position: relative; padding-top: 0.5rem; }
+.bar { display: flex; gap: 2px; height: 18px; }
+.seg1 { width: var(--split); background: var(--rust); border-radius: 4px 0 0 4px; }
+.seg2 { flex: 1; background: var(--orange); border-radius: 0 4px 4px 0; }
+.marker { position: absolute; top: 0; bottom: 0; left: var(--split); }
+.markerLine { position: absolute; top: 0; height: 34px; width: 1px; background: var(--ink); }
+.axis {
+  position: relative;
+  height: 1.5rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.axis span { position: absolute; top: 0; }
+.tick0 { left: 0; }
+.tickCap { left: var(--split); transform: translateX(-100%); padding-right: 0.4rem; color: var(--ink); }
+.tickEnd { right: 0; }
+.stepLegend { list-style: none; display: grid; gap: 0.4rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+.stepLegend li { display: flex; align-items: center; gap: 0.6rem; }
+.swatch { width: 14px; height: 10px; border-radius: 2px; flex: none; }
+.sw1 { background: var(--rust); }
+.sw2 { background: var(--orange); }

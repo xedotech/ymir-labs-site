@@ -1,0 +1,162 @@
+.wrap {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-paper);
+  overflow: hidden;
+}
+
+.table { width: 100%; font-size: 0.9375rem; }
+
+.caption {
+  caption-side: top;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.table th,
+.table td { text-align: left; vertical-align: middle; }
+
+.table thead th {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.thMeasure { padding-left: 1.25rem !important; }
+.thNum { text-align: right !important; }
+.thChart { width: 30%; }
+.thVerdict { padding-right: 1.25rem !important; }
+
+.ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.ticks span:nth-child(1) { transform: translateX(-2px); }
+.ticks span:nth-child(3) { transform: translateX(2px); }
+
+.row > * { padding: 0.95rem 1rem; border-bottom: 1px solid var(--line); }
+.row:last-child > * { border-bottom: 0; }
+.row:hover > * { background: color-mix(in srgb, var(--surface-tint) 60%, transparent); }
+
+.measure { padding-left: 1.25rem !important; font-weight: 400; min-width: 14rem; }
+.measureName { display: block; color: var(--ink); font-weight: 550; line-height: 1.35; }
+.meta { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8125rem; }
+.meta abbr { text-decoration: none; font-style: italic; }
+
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.value { display: block; font-weight: 550; color: var(--text); }
+.ren .value { color: var(--ink); font-weight: 650; }
+.count { display: block; color: var(--muted); font-size: 0.8125rem; }
+
+.verdict { padding-right: 1.25rem !important; }
+.verdictPill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+.verdictGlyph { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); width: 0.8rem; flex: none; }
+.verdictPill[data-verdict="no-change"] .verdictGlyph { color: var(--muted); }
+.verdictPill[data-verdict="within-noise"] { color: var(--ink); font-weight: 600; }
+
+/* The row we most want to improve gets marked, not hidden. */
+.rowNoise > * { background: color-mix(in srgb, var(--amber) 9%, transparent); }
+.rowNoise > :first-child { box-shadow: inset 3px 0 0 var(--chart-noise); }
+
+/* Paired-dot chart */
+.dumbbell { position: relative; height: 22px; margin-inline: 6px; }
+.track { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--chart-track); }
+.track::before,
+.track::after { content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--chart-track); }
+.track::before { left: 0; }
+.track::after { right: 0; }
+.connector {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: var(--lo);
+  width: var(--span);
+  height: 2px;
+  background: var(--chart-ren);
+  opacity: 0.55;
+  border-radius: 1px;
+}
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.dotBase { left: var(--base); background: var(--surface-paper); border: 2px solid var(--chart-base); }
+.dotRen { left: var(--ren); background: var(--chart-ren); box-shadow: 0 0 0 2px var(--surface-paper); }
+.noise .connector { background: var(--chart-noise); opacity: 0.8; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dotRen { animation: slide linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+    .connector { transform-origin: left; animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+  }
+}
+@keyframes slide { from { left: var(--base); } to { left: var(--ren); } }
+@keyframes grow { from { opacity: 0; } to { opacity: 0.55; } }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; font-size: 0.875rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 0.5rem; }
+.key { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.keyBase { border: 2px solid var(--chart-base); background: var(--surface-paper); }
+.keyRen { background: var(--chart-ren); }
+.legendScale { font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Compact variant for teasers: no verdict column on mid widths */
+.compact .measure { min-width: 11rem; }
+
+/* Narrow screens: each row becomes a small card. Explicit roles keep table semantics. */
+@media (max-width: 759px) {
+  .table, .table thead, .table tbody, .table tr, .table th, .table td { display: block; }
+  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .row {
+    display: grid !important;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "measure measure measure"
+      "chart chart chart"
+      "verdict base ren";
+    gap: 0.6rem 1.25rem;
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .row:last-child { border-bottom: 0; }
+  .row > * { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .rowNoise { background: color-mix(in srgb, var(--amber) 9%, transparent); box-shadow: inset 3px 0 0 var(--chart-noise); }
+  .measure { grid-area: measure; min-width: 0; }
+  .chart { grid-area: chart; padding-block: 0.25rem !important; }
+  .base { grid-area: base; }
+  .ren { grid-area: ren; }
+  .verdict { grid-area: verdict; align-self: end; }
+  .num::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .caption { display: block; }
+}
+
+@media (forced-colors: active) {
+  .dotBase { border-color: CanvasText; }
+  .dotRen { background: CanvasText; }
+  .connector, .track { background: GrayText; }
+}

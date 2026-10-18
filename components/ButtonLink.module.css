@@ -1,0 +1,28 @@
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.arrow { display: inline-block; transition: transform 200ms var(--ease); }
+.button:hover .arrow { transform: translateX(3px); }
+
+.primary { background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); }
+.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+
+.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
+.secondary:hover { border-color: var(--ink); color: var(--ink); }
+
+.text { padding-inline: 0.25rem; min-height: 44px; color: var(--accent); border-radius: 4px; }
+.text span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.text:hover { color: var(--accent-hover); }

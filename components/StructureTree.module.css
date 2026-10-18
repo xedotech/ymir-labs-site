@@ -1,0 +1,40 @@
+.figure { margin: 0; display: grid; gap: 1.5rem; }
+
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { padding-left: clamp(1.25rem, 4vw, 2.5rem); position: relative; }
+.tree ul > li { position: relative; padding-top: 0.75rem; }
+.tree ul > li::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(1.25rem, 4vw, 2.5rem) * -0.6);
+  top: 0;
+  height: calc(0.75rem + 1.6rem);
+  width: calc(clamp(1.25rem, 4vw, 2.5rem) * 0.6);
+  border-left: 1.5px solid var(--line-strong);
+  border-bottom: 1.5px solid var(--line-strong);
+  border-bottom-left-radius: 6px;
+}
+
+.node {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-paper);
+  max-width: 30rem;
+}
+.name { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); line-height: 1.2; }
+.role { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+
+.here { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+
+.separate { display: grid; gap: 0.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--line-strong); }
+.separate .node { border-style: dashed; }
+.separateLabel {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
