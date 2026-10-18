@@ -79,7 +79,7 @@ Primary nav: Research, Candid, REN, How we work, Log, About. A "Contact" button 
 - Results: a paired dot chart (base vs REN, per measure) and the full table with verdicts. The within-noise row is visually distinct and gets its own short paragraph: "The row we'd most like to be better."
 - Training facts: stat grid and a step bar showing the session cap at step 646 and the resume to 740.
 - Data: openly licensed and generated; no outputs from OpenAI or Anthropic models; overlap checked.
-- Link to the live log. Weights private (no Hugging Face link).
+- Link to the live log. Weights private, so no link to them.
 
 ### Log `/log`
 - H1: "Log." Entries from `content/log.json`: site launch, REN round six, REN round five results, REN rounds one to four. Month precision where the brief gives no day, with `TODO(founder)` for exact dates.
@@ -106,7 +106,7 @@ Primary nav: Research, Candid, REN, How we work, Log, About. A "Contact" button 
 - Closing line: "Rewriting the Machine."
 
 ### Early team `/early-team`
-- H1: "The early team." Team today: one person. Three planned roles (machine learning, systems, simulation and robotics), subject to funding. "Write to us" with what to include. No promises on pay, equity or seats.
+- H1: "The early team." Team today: one person. Three planned roles (machine learning, systems, simulation and robotics), subject to funding. "Write to us" with what to include. No promises about terms.
 
 ### Contact `/contact`
 - H1: "Get in touch." Email and X. A list of audiences, each with a pre-addressed `mailto:` subject. "Remote / global."
