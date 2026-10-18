@@ -5,6 +5,9 @@ You are building the public website for **Ymir Labs**, an AI research lab, in th
 ## 1. Read first
 Read `BRIEF.md` in full before anything else. It is the only source of facts. Its **DO NOT** section (§12) is binding: re-check every page against it before each commit. If something you want to say isn't supported by the brief, leave it out or add a `TODO(founder)` code comment. Never invent a number, name, customer, quote or logo.
 
+## 1a. Bigger picture
+Also read `context/nutin/`, starting with `NUTIN_BIG_PICTURE.md`. It explains the parent company, Nutin Technologies: its vision, doctrine, product lines (Nutin Cloud, Nutin Constructs), long-term direction, and where Ymir Labs and Candid fit. Use it to give the site's narrative depth and conviction, especially the Company/Nutin and vision pages and the "how we work" voice: evidence over spectacle, build for decades, gates before scale. It is background only. Publish only what `BRIEF.md` allows, never copy that folder verbatim, keep long-range ambitions (compute, memory, energy) to a clearly labelled line or two, and keep all framing global. Where the folder and `BRIEF.md` differ, `BRIEF.md` and its DO NOT rules win.
+
 ## 2. Think, then plan
 Before writing code, think hard about what makes a research lab's site feel world-class: a clear point of view, editorial typography, restraint, real data presented beautifully, and the sense that the people behind it measure things. Then ask what would make Ymir Labs memorable rather than a copy of them. The logo's layered amber, orange and rust strata are a gift; the honesty of a one-person lab publishing its "within noise" results is another.
 

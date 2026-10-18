@@ -152,6 +152,10 @@ A starting point only. Merge, split, rename or reorder if you have a better idea
 - **Contact.**
 - **Legal:** privacy (no tracking beyond privacy-friendly analytics, if any) and terms. "© 2026 Nutin Technologies."
 
+## 11a. Bigger picture: `context/nutin/`
+
+Read `context/nutin/` (start with `NUTIN_BIG_PICTURE.md`) to understand the parent company's vision, doctrine, product lines and long-term direction: the "why" behind Ymir Labs. Use it to give the narrative depth, especially on the Company/Nutin, vision and "how we work" pages (evidence over spectacle, build for decades, gates before scale, available hardware before custom hardware). It is background only: **publish facts only as this brief allows**, never copy that folder verbatim, keep long-range ambitions to a clearly labelled line or two, and present everything globally. Where that folder and this brief differ, this brief and its DO NOT rules win.
+
 ---
 
 ## 12. DO NOT (hard rules; check every page against these before committing)
