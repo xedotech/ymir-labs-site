@@ -2,32 +2,38 @@
 
 Source for the Ymir Labs website, [ymirlabs.tech](https://ymirlabs.tech).
 
-- `BRIEF.md`: content and brand brief. It is the source of truth for every fact on the site.
-- `PLAN.md`: positioning, site map, visual system and accessibility plan.
-- `CLAUDE_PROMPT.md`: the build prompt for Claude Code.
-- `audit/`: the design and copy audit of 19 Oct 2026. Where it differs from `PLAN.md`, the audit wins.
-- `context/nutin/`: background on the parent company. Not published; see BRIEF §11a.
-- `brand/`: logo sources. Run `bash brand/fetch_assets.sh` to download the PNGs from the previous site (see `brand/ASSETS.md`).
+## Stack
+
+- **Framework:** Next.js 16 (App Router, `output: "export"` static export)
+- **UI:** React 19, TypeScript, CSS Modules
+- **Fonts:** `Gloock` and `Inter` self-hosted via `next/font` at build time
+- **Brand assets:** `brand/` logo sources; run `node scripts/brand-assets.mjs` to regenerate web derivatives in `public/` and `app/` (see `brand/ASSETS.md` and `brand/fetch_assets.sh`)
 
 ## Run locally
 
 Requires Node.js 20.9 or newer.
 
 ```bash
-npm install
+npm ci
 npm run dev        # http://localhost:3000
 ```
 
-Checks and a production build:
+Checks and production static build:
+
+```bash
+npm run check      # typecheck + lint + static export to out/
+npm start          # serve out/ at http://localhost:3000
+```
+
+Individual scripts:
 
 ```bash
 npm run typecheck
 npm run lint
-npm run build      # static export to out/
-npm start          # serve out/ at http://localhost:3000
+npm run build
 ```
 
-The site is a fully static export (`output: "export"` in `next.config.ts`). There is no server code, no environment variables, no analytics and no third-party scripts. Fonts are self-hosted by `next/font` at build time.
+The site is a fully static export (`output: "export"` in `next.config.ts`). There is no server runtime, no environment variables, no analytics, and no third-party scripts.
 
 ## Deploy to Vercel
 
@@ -47,22 +53,18 @@ No environment variables or secrets are needed. Every push to `main` deploys.
 | Contact details, nav, "facts checked" date | `content/site.ts` |
 | Social card copy | `lib/og-pages.ts` (rendered to `/og/<page>.png` at build time) |
 
-Status labels (`components/Status.tsx`: Measured, In research, Planned) appear only in the REN results table, the Candid outcomes list and the Nutin programmes. Elsewhere, say the status once in a sentence. Re-check new copy against BRIEF §12 and `audit/AUDIT.md`: plain headings, each fact said once, no em-dashes.
+Status labels (`components/Status.tsx`: Measured, In research, Planned) appear only in the REN results table, the Candid outcomes list, and the Nutin programmes. Elsewhere, state the status once in a sentence and keep headings plain with no em-dashes.
 
 The Home hero's animated strata lives in `components/LivingStrata.tsx`. It is the only place the strata colours appear outside the logo.
 
-## Brand assets
-
-`scripts/brand-assets.mjs` turns the files in `brand/` into the web derivatives in `public/` and `app/` (ink and cream lockups, the Nutin logo, favicons, PWA icons). Re-run it with `node scripts/brand-assets.mjs` if a source logo changes, and commit the output.
-
 ## Structure
 
-```
+```text
 app/          routes (one folder per page), metadata routes, OG image route
-components/   shared UI: header, footer, strata motif, evidence labels, results table…
+components/   shared UI: header, footer, strata motif, evidence labels, results table
 content/      typed site content and data
 lib/          metadata helpers and the OG renderer
-assets/fonts  TTFs used only to render OG images (SIL Open Font License)
+assets/fonts/ TTFs used only to render OG images (SIL Open Font License)
 ```
 
 © 2026 Nutin Technologies. All rights reserved.
