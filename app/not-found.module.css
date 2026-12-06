@@ -1,0 +1,3 @@
+.wrap { padding-block: clamp(4rem, 3rem + 6vw, 9rem); }
+.inner { max-width: 44rem; }
+.inner > * + * { margin-top: 1.5rem; }

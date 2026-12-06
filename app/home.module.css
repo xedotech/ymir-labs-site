@@ -1,0 +1,17 @@
+.hero { padding-top: clamp(4rem, 2.5rem + 8vw, 10rem); }
+.heroInner { max-width: 60rem; padding-bottom: clamp(3.5rem, 2.5rem + 5vw, 7rem); }
+.heroInner > * + * { margin-top: 2rem; }
+.heroTitle {
+  font-size: clamp(2.75rem, 1.6rem + 4.6vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.018em;
+  max-width: 15ch;
+}
+.heroLede { font-size: var(--step-1); line-height: 1.55; max-width: 38rem; color: var(--text); }
+.strata { margin-bottom: -1px; }
+
+.entry { display: grid; gap: 0.15rem 1.5rem; }
+@media (min-width: 640px) {
+  .entry { grid-template-columns: 7rem 1fr; align-items: baseline; }
+}
+.date { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }

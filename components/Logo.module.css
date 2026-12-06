@@ -1,0 +1,5 @@
+.logo {
+  display: block;
+  height: var(--logo-h, 30px);
+  width: auto;
+}

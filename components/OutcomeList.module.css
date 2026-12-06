@@ -1,0 +1,2 @@
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.body { margin-top: 0.35rem; color: var(--text); }

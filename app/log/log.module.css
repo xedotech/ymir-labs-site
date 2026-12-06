@@ -1,0 +1,12 @@
+.entries { list-style: none; border-top: 1px solid var(--line); }
+.entry { display: grid; gap: 0.5rem 3rem; padding: 2rem 0 2.25rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .entry { grid-template-columns: 10rem 1fr; }
+}
+.date { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.5rem; }
+.article { max-width: var(--measure); }
+.article > * + * { margin-top: 0.9rem; }
+.title { font-size: var(--step-3); }
+.body { color: var(--text); }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 550; }

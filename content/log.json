@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "ren-round-6-2",
+    "date": "2026-10-25",
+    "kind": "REN",
+    "title": "REN round 6.2 trained",
+    "summary": "A small follow-up to round six finished training. Round six stays the best model for now.",
+    "body": [
+      "Round 6.2 started from round six and trained for 109 steps on 3,803 examples (1.40M tokens), in 2.0 hours on Kaggle’s free tier (2× NVIDIA T4), with no skipped or NaN steps.",
+      "A new round replaces round six only if it loses nothing against it on the same test items. No evaluation of round 6.2 has been published yet, so round six remains the best REN model.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  },
+  {
+    "slug": "ren-round-6-1",
+    "date": "2026-10-25",
+    "kind": "REN",
+    "title": "REN round 6.1 evaluated, not promoted",
+    "summary": "Round 6.1 lost two things against round six, so round six stays the best model.",
+    "body": [
+      "Round 6.1 was a small follow-up to round six, trained for 116 steps on 4,150 examples (1.50M tokens). On a held-out test set it was better than round six on several measures.",
+      "It also did worse on two. It completed 40 of 42 terminal tasks, where round six completed 41. It solved 131 of 163 HumanEval+ problems, where round six solved 134. Our rule is that a new model must lose nothing against the last one, so round 6.1 was not promoted.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  },
+  {
+    "slug": "ren-round-7-attempts",
+    "date": "2026-10-24",
+    "kind": "REN",
+    "title": "Three round seven attempts, none promoted",
+    "summary": "None of three attempts to improve on round six beat it on every measure, so round six stays.",
+    "body": [
+      "Between 18 and 24 October we trained three follow-ups to round six, called s07, s07b and s07c. The first two were better than round six on some measures, and all three did worse on HumanEval+ (0.779, 0.791 and 0.785, against 0.822 for round six). The first two also completed fewer terminal tasks.",
+      "All three were left unpromoted under the same rule: a new model must lose nothing against the last one.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  },
+  {
+    "slug": "site-launch",
+    "date": "2026-10-18",
+    "kind": "Lab",
+    "title": "Site launched",
+    "summary": "ymirlabs.tech went live.",
+    "body": [
+      "ymirlabs.tech went live with the lab’s research questions, Candid’s intended outcomes and REN’s round five results."
+    ],
+    "links": [
+      {
+        "href": "/research",
+        "label": "Research"
+      }
+    ]
+  },
+  {
+    "slug": "ren-round-6",
+    "date": "2026-10-18",
+    "kind": "REN",
+    "title": "REN round six results",
+    "summary": "Clearly better than the base model on five of nine measures, and worse on none.",
+    "body": [
+      "Against the untouched Qwen3.5-9B base model, evaluated on a held-out test set with 95% confidence intervals, round six was clearly better on five of nine measures. Terminal tasks, general knowledge, code and handling interruptions showed no clear change, and none was worse. The full table is on the REN page.",
+      "The round ran for 187 optimiser steps over 7,719 examples and 2.40M tokens, in one free Kaggle session of about 3.4 hours.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "/ren",
+        "label": "Full results"
+      },
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  },
+  {
+    "slug": "ren-round-5",
+    "date": "2026-10-17",
+    "kind": "REN",
+    "title": "REN round five results",
+    "summary": "Clearly better than the base model on six of eight measures.",
+    "body": [
+      "Against the untouched Qwen3.5-9B base model, evaluated in the same session on a held-out test set, REN was clearly better on six of eight measures. The two that did not clearly improve were general knowledge, with no loss, and handling interruptions, which was within noise. Round six has since replaced it as the best model.",
+      "The round ran for 740 optimiser steps over 20,441 examples and 9.51M tokens, across two free Kaggle sessions.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  },
+  {
+    "slug": "ren-rounds-1-4",
+    "date": "2026-10-05",
+    "kind": "REN",
+    "title": "REN rounds one to four",
+    "summary": "The first four rounds of REN, trained on Kaggle’s free tier.",
+    "body": [
+      "REN is a LoRA fine-tune of the open Qwen3.5-9B model, trained so it can be interrupted mid-answer and keep working sensibly. Its first four rounds ran on Kaggle’s free tier and were evaluated between 3 and 5 October. Every run and evaluation is on the public training log.",
+      "REN is a solo proof of concept and is not the basis of Candid."
+    ],
+    "links": [
+      {
+        "href": "https://ren-training-log.vercel.app",
+        "label": "REN training log"
+      }
+    ]
+  }
+]

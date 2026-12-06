@@ -1,0 +1,6 @@
+.header { padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(3rem, 2rem + 4vw, 5.5rem); border-bottom: 1px solid var(--line); }
+.headerInner { max-width: 52rem; }
+.headerInner > * + * { margin-top: 1.5rem; }
+.logo { --logo-h: clamp(32px, 28px + 1vw, 42px); margin-bottom: 0.5rem; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+.head + p { margin-top: 0.35rem; }

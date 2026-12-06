@@ -1,0 +1,4 @@
+.header { padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(3rem, 2rem + 4vw, 5.5rem); border-bottom: 1px solid var(--line); }
+.inner { max-width: 52rem; }
+.inner > * + * { margin-top: 1.5rem; }
+.lede > p + p { margin-top: 1em; }

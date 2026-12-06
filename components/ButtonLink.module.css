@@ -1,0 +1,24 @@
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--on-ink);
+  font-size: 0.975rem;
+  font-weight: 550;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+}
+.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-ink); }
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 550;
+}
+.arrow { white-space: pre; }

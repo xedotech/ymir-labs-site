@@ -1,0 +1,144 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+}
+.header { background: var(--bg); }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 6px;
+  flex: none;
+}
+.logo { --logo-h: 26px; }
+@media (min-width: 1024px) {
+  .logo { --logo-h: 30px; }
+}
+
+.desktopNav { display: none; }
+.desktopNav ul { display: flex; gap: 0.25rem; list-style: none; }
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.7rem;
+  color: var(--text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 9px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease);
+}
+.link:hover { color: var(--ink); }
+.link:hover::after { transform: scaleX(1); opacity: 0.45; }
+.link[aria-current="page"] { color: var(--ink); }
+.link[aria-current="page"]::after { transform: scaleX(1); opacity: 1; }
+
+.actions { display: flex; align-items: center; gap: 0.5rem; }
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: none;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease);
+}
+.contact:hover,
+.contact[aria-current="page"] { background: var(--ink); color: var(--on-ink); }
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  cursor: pointer;
+}
+.menuButton:hover { border-color: var(--ink); }
+
+.menuIcon { display: inline-grid; gap: 3px; width: 16px; }
+.menuIcon span { display: block; height: 1.5px; background: currentColor; border-radius: 1px; transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
+.isOpen .menuIcon span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+.isOpen .menuIcon span:nth-child(2) { opacity: 0; }
+.isOpen .menuIcon span:nth-child(3) { transform: translateY(-4.5px) rotate(-45deg); }
+
+.panel {
+  position: fixed;
+  inset: var(--header-h) 0 0 0;
+  overflow-y: auto;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem 3rem;
+}
+.panel[hidden] { display: none; }
+
+.panelList { list-style: none; }
+.panelList li { border-bottom: 1px solid var(--line); }
+.panelLink {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+.panelLink[aria-current="page"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 0.75rem;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.locked { overflow: hidden; }
+
+/* Small phones: hide the Contact pill, it's in the menu. */
+@media (max-width: 400px) {
+  .contact { display: none; }
+}
+
+@media (min-width: 960px) {
+  .desktopNav { display: block; }
+  .menuButton { display: none; }
+  .panel { display: none !important; }
+}

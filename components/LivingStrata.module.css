@@ -1,0 +1,21 @@
+.strata {
+  position: relative;
+  height: clamp(110px, 14vw, 220px);
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.layer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+.layer svg { width: 100%; height: 100%; overflow: visible; }
+
+.l0 { fill: #d48a28; }
+.l1 { fill: #cd7221; }
+.l2 { fill: #c75b17; }
+.l3 { fill: #b55016; }
+.l4 { fill: #a44616; }
